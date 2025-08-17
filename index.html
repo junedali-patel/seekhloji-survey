@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SeekhLoJi: Interactive Project Showcase</title>
+   
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #FDFBF8; color: #333; }
+        .chart-container { position: relative; width: 100%; max-width: 600px; margin-left: auto; margin-right: auto; height: 320px; max-height: 400px; }
+        .nav-link { transition: color 0.3s; }
+        .nav-link:hover, .nav-link.active { color: #2C7A7B; }
+        .kpi-card { background-color: #fff; border-radius: 0.75rem; box-shadow: 0 4px 6px rgba(0,0,0,0.05); padding: 1.5rem; text-align: center; border-bottom: 4px solid #4FD1C5; }
+        .kpi-number { font-size: 3rem; font-weight: 700; color: #2C7A7B; }
+        .tab-btn { transition: all 0.3s; }
+        .tab-btn.active { background-color: #2C7A7B; color: white; }
+        .tab-content { display: none; }
+        .tab-content.active { display: block; }
+        .competitor-card { background-color: rgba(255,255,255,0.8); backdrop-filter: blur(5px); border: 1px solid #E2E8F0; }
+    </style>
+</head>
+<body class="bg-[#FDFBF8]">
+
+    <header class="bg-white/80 backdrop-blur-sm sticky top-0 z-50 shadow-sm">
+        <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <h1 class="text-2xl font-bold text-[#2C7A7B]">SeekhLoJi</h1>
+            <div class="hidden md:flex space-x-8">
+                <a href="#problem" class="nav-link text-gray-600 font-semibold">The Problem</a>
+                <a href="#solution" class="nav-link text-gray-600 font-semibold">Our Solution</a>
+                <a href="#features" class="nav-link text-gray-600 font-semibold">Features</a>
+                <a href="#market" class="nav-link text-gray-600 font-semibold">Market Edge</a>
+                <a href="#model" class="nav-link text-gray-600 font-semibold">Business Model</a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="container mx-auto px-6 py-12">
+
+        <section id="hero" class="text-center py-16">
+            <h2 class="text-4xl md:text-6xl font-bold text-gray-800 mb-4">Restore digital dignity for India's elders.</h2>
+            <p class="text-lg md:text-xl text-gray-600 max-w-3xl mx-auto">We're building a bridge of conversation, connection, and confidence in their own language.</p>
+        </section>
+
+        <section id="problem" class="py-16">
+            <h3 class="text-3xl font-bold text-center mb-4">The Human Side of the Digital Divide</h3>
+            <p class="text-center text-gray-600 mb-12 max-w-3xl mx-auto">For over 149 million seniors in India, technology is a source of anxiety. This isn't a technical issue; it's a human one rooted in fear, complexity, and a lack of confidence.</p>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="kpi-card">
+                    <div class="kpi-number" data-target="80">0</div>
+                    <p class="text-lg text-gray-600 mt-2">% Feel Digitally Excluded</p>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-number" data-target="45">0</div>
+                    <p class="text-lg text-gray-600 mt-2">% Fear Online Fraud & Scams</p>
+                </div>
+                <div class="md:col-span-2 lg:col-span-1 bg-white p-6 rounded-lg shadow-md">
+                    <h4 class="text-xl font-semibold text-center mb-4">The Socioeconomic Gap</h4>
+                    <p class="text-center text-sm text-gray-500 mb-4">Smartphone ownership among seniors is starkly divided by income, highlighting a deep equity issue.</p>
+                    <div class="chart-container h-56">
+                        <canvas id="socioeconomicChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="solution" class="py-16 bg-teal-50/50 rounded-2xl">
+            <h3 class="text-3xl font-bold text-center mb-4">Our Solution: A Companion Who Understands</h3>
+            <p class="text-center text-gray-600 mb-12 max-w-3xl mx-auto">SeekhLoJi is a complete ecosystem that feels less like software and more like a patient grandchild in your pocket, speaking in the familiar comfort of one's mother tongue.</p>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div class="bg-white p-6 rounded-lg shadow-lg text-center">
+                    <div class="text-4xl mb-3">🗣️</div>
+                    <h4 class="text-xl font-bold mb-2">Voice-First Navigation</h4>
+                    <p class="text-gray-600">Navigate the entire app hands-free, in multiple Indian languages.</p>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-lg text-center">
+                    <div class="text-4xl mb-3">🧑‍🤝‍🧑</div>
+                    <h4 class="text-xl font-bold mb-2">Youth Mentorship</h4>
+                    <p class="text-gray-600">1-to-1 video calls with empathetic, trained young tutors.</p>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-lg text-center">
+                    <div class="text-4xl mb-3">🏆</div>
+                    <h4 class="text-xl font-bold mb-2">Joyful Gamification</h4>
+                    <p class="text-gray-600">Fun quizzes and leaderboards to motivate and reward learning.</p>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-lg text-center">
+                    <div class="text-4xl mb-3">🏘️</div>
+                    <h4 class="text-xl font-bold mb-2">Peer Community</h4>
+                    <p class="text-gray-600">A safe space to connect, share, and combat loneliness.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="features" class="py-16">
+            <h3 class="text-3xl font-bold text-center mb-4">Intelligent Assistance, Powered by Gemini</h3>
+            <p class="text-center text-gray-600 mb-12 max-w-3xl mx-auto">We're leveraging advanced AI to provide an unparalleled layer of real-world support, making the digital world safer and simpler.</p>
+            <div class="max-w-4xl mx-auto">
+                <div class="flex justify-center border-b mb-8">
+                    <button class="tab-btn active px-6 py-3 font-semibold" data-tab="shield">Digital Safety Shield</button>
+                    <button class="tab-btn px-6 py-3 font-semibold" data-tab="simplify">Simplify My World</button>
+                    <button class="tab-btn px-6 py-3 font-semibold" data-tab="companion">AI Companion</button>
+                </div>
+                <div id="shield" class="tab-content active">
+                    <div class="bg-white p-8 rounded-lg shadow-md flex flex-col md:flex-row items-center gap-8">
+                        <div class="w-full md:w-1/2">
+                            <h4 class="text-2xl font-bold mb-3">AI Scam & Fraud Detector</h4>
+                            <p class="text-gray-600 mb-4">Instantly analyze suspicious SMS, WhatsApp messages, or QR codes. Our AI gives a simple, color-coded safety rating in the user's native language, preventing fraud before it happens.</p>
+                            <p class="font-semibold text-teal-700">Example: A user gets a fake electricity bill SMS. They share it with SeekhLoJi and get an immediate "RED: This is a scam" warning.</p>
+                        </div>
+                        <div class="w-full md:w-1/2 p-4 bg-gray-100 rounded-md">
+                            <div class="text-center text-5xl mb-4">🛡️</div>
+                            <div class="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded relative" role="alert">
+                                <strong class="font-bold">खतरा!</strong>
+                                <span class="block sm:inline"> यह एक स्कैम लगता है। लिंक पर क्लिक न करें।</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div id="simplify" class="tab-content">
+                    <div class="bg-white p-8 rounded-lg shadow-md flex flex-col md:flex-row items-center gap-8">
+                        <div class="w-full md:w-1/2">
+                            <h4 class="text-2xl font-bold mb-3">AI Document Summarizer</h4>
+                            <p class="text-gray-600 mb-4">Take a photo of a complex document—like a prescription or bank statement—and our AI extracts the key information, presenting it as a simple, spoken summary.</p>
+                             <p class="font-semibold text-teal-700">Example: A user photographs a medicine box. The AI reads the complex name and says, "Take one tablet in the morning after food."</p>
+                        </div>
+                        <div class="w-full md:w-1/2 p-4 bg-gray-100 rounded-md">
+                            <div class="text-center text-5xl mb-4">📄→💬</div>
+                            <div class="bg-blue-100 border-t-4 border-blue-500 rounded-b text-blue-900 px-4 py-3 shadow-md">
+                                <p class="font-bold">Your Medicine Summary:</p>
+                                <ul class="list-disc list-inside mt-2">
+                                    <li>For: Blood Pressure</li>
+                                    <li>Dose: 1 Tablet</li>
+                                    <li>When: Morning, after breakfast</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div id="companion" class="tab-content">
+                    <div class="bg-white p-8 rounded-lg shadow-md flex flex-col md:flex-row items-center gap-8">
+                        <div class="w-full md:w-1/2">
+                            <h4 class="text-2xl font-bold mb-3">AI Companion & Icebreaker</h4>
+                            <p class="text-gray-600 mb-4">An empathetic chatbot seniors can talk to anytime. Before a mentorship call, the AI finds common interests between the senior and the youth mentor to create a warm, personal connection from the very first "hello."</p>
+                            <p class="font-semibold text-teal-700">Example: The AI tells a young mentor, "Your mentee, Mrs. Devi, also loves old Kishore Kumar songs. You could ask her about her favorite!"</p>
+                        </div>
+                        <div class="w-full md:w-1/2 p-4 bg-gray-100 rounded-md">
+                            <div class="text-center text-5xl mb-4">🤖🤝</div>
+                             <div class="bg-green-100 text-green-800 p-4 rounded-lg">
+                                <p class="font-semibold">Icebreaker Tip!</p>
+                                <p>Ask Mrs. Devi about her favorite Kishore Kumar song to start the conversation!</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="market" class="py-16">
+            <h3 class="text-3xl font-bold text-center mb-4">Our Edge in the Market</h3>
+            <p class="text-center text-gray-600 mb-12 max-w-3xl mx-auto">While others offer pieces of the puzzle, SeekhLoJi provides the complete, integrated solution—blending scalability with a deeply personal, human touch.</p>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="bg-white p-6 rounded-lg shadow-md">
+                     <h4 class="text-xl font-semibold text-center mb-4">Market Provider Models</h4>
+                    <div class="chart-container h-80">
+                        <canvas id="marketModelsChart"></canvas>
+                    </div>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-md">
+                    <h4 class="text-xl font-semibold text-center mb-4">How SeekhLoJi Wins</h4>
+                    <ul class="space-y-4 mt-6">
+                        <li class="flex items-start"><span class="text-teal-500 font-bold text-xl mr-3">✓</span><div><strong class="text-gray-800">True Localization:</strong> Voice-first, multi-language support that global platforms can't match.</div></li>
+                        <li class="flex items-start"><span class="text-teal-500 font-bold text-xl mr-3">✓</span><div><strong class="text-gray-800">Scalable Empathy:</strong> The freelance youth mentor model provides a human touch that is both affordable and scalable.</div></li>
+                        <li class="flex items-start"><span class="text-teal-500 font-bold text-xl mr-3">✓</span><div><strong class="text-gray-800">Proactive AI Safety Net:</strong> Gemini-powered features go beyond teaching to actively assist and protect users in real-time.</div></li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section id="model" class="py-16">
+            <h3 class="text-3xl font-bold text-center mb-4">An Impact-Driven Business Model</h3>
+            <p class="text-center text-gray-600 mb-12 max-w-3xl mx-auto">We are building a sustainable business designed for both social impact and scalable growth.</p>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-5xl mx-auto">
+                <div class="border-2 border-dashed border-gray-300 p-8 rounded-lg text-center">
+                    <h4 class="text-2xl font-bold mb-2">Freemium</h4>
+                    <p class="text-gray-600">Core learning videos and community access are free for everyone, ensuring no barriers to entry.</p>
+                </div>
+                <div class="border-2 border-teal-500 bg-teal-50 p-8 rounded-lg text-center shadow-lg">
+                    <h4 class="text-2xl font-bold text-teal-800 mb-2">Premium</h4>
+                    <p class="text-gray-700">For ₹99-199/month, users get unlimited 1-to-1 mentorship, advanced AI features, and more.</p>
+                </div>
+                <div class="border-2 border-dashed border-gray-300 p-8 rounded-lg text-center">
+                    <h4 class="text-2xl font-bold mb-2">B2B Partnerships</h4>
+                    <p class="text-gray-600">Licensing our platform to NGOs, senior homes, and corporations for their CSR initiatives.</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-gray-800 text-white mt-16">
+        <div class="container mx-auto px-6 py-12 text-center">
+            <h3 class="text-2xl font-bold mb-4">Join Us in Building a More Inclusive Digital India</h3>
+            <p class="max-w-2xl mx-auto mb-8">We believe we have a unique, empathetic, and scalable solution to one of India's most pressing social challenges. We invite you to join our mission.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const counters = document.querySelectorAll('.kpi-number');
+            const speed = 200; 
+
+            const animateCounters = () => {
+                counters.forEach(counter => {
+                    const updateCount = () => {
+                        const target = +counter.getAttribute('data-target');
+                        const count = +counter.innerText;
+                        const inc = target / speed;
+
+                        if (count < target) {
+                            counter.innerText = Math.ceil(count + inc);
+                            setTimeout(updateCount, 1);
+                        } else {
+                            counter.innerText = target;
+                        }
+                    };
+                    updateCount();
+                });
+            };
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        animateCounters();
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.5 });
+
+            const kpiSection = document.querySelector('#problem');
+            if(kpiSection) observer.observe(kpiSection);
+
+            const tabButtons = document.querySelectorAll('.tab-btn');
+            const tabContents = document.querySelectorAll('.tab-content');
+            tabButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    tabButtons.forEach(btn => btn.classList.remove('active'));
+                    button.classList.add('active');
+                    const tabId = button.getAttribute('data-tab');
+                    tabContents.forEach(content => {
+                        content.classList.remove('active');
+                        if (content.id === tabId) {
+                            content.classList.add('active');
+                        }
+                    });
+                });
+            });
+
+            const navLinks = document.querySelectorAll('.nav-link');
+            const sections = document.querySelectorAll('section[id]');
+            window.addEventListener('scroll', () => {
+                let current = '';
+                sections.forEach(section => {
+                    const sectionTop = section.offsetTop;
+                    if (pageYOffset >= sectionTop - 100) {
+                        current = section.getAttribute('id');
+                    }
+                });
+                navLinks.forEach(link => {
+                    link.classList.remove('active');
+                    if (link.getAttribute('href').includes(current)) {
+                        link.classList.add('active');
+                    }
+                });
+            });
+
+            const tooltipTitleCallback = {
+                plugins: {
+                    tooltip: {
+                        callbacks: {
+                            title: function(tooltipItems) {
+                                const item = tooltipItems[0];
+                                let label = item.chart.data.labels[item.dataIndex];
+                                return Array.isArray(label) ? label.join(' ') : label;
+                            }
+                        }
+                    }
+                }
+            };
+
+            const socioeconomicCtx = document.getElementById('socioeconomicChart');
+            if (socioeconomicCtx) {
+                new Chart(socioeconomicCtx, {
+                    type: 'bar',
+                    data: {
+                        labels: ['< ₹30,000/year', '> ₹75,000/year'],
+                        datasets: [{
+                            label: 'Smartphone Ownership (%)',
+                            data: [27, 81],
+                            backgroundColor: ['#F7B84B', '#4FD1C5'],
+                            borderColor: ['#F7B84B', '#4FD1C5'],
+                            borderWidth: 1
+                        }]
+                    },
+                    options: {
+                        ...tooltipTitleCallback,
+                        maintainAspectRatio: false,
+                        indexAxis: 'y',
+                        scales: { y: { beginAtZero: true }, x: { max: 100 } },
+                        plugins: { ...tooltipTitleCallback.plugins, legend: { display: false } }
+                    }
+                });
+            }
+
+            const marketModelsCtx = document.getElementById('marketModelsChart');
+            if (marketModelsCtx) {
+                new Chart(marketModelsCtx, {
+                    type: 'pie',
+                    data: {
+                        labels: ['"Public Health" Model (Non-Profit, Free)', '"Concierge" Model (For-Profit, Paid)', 'SeekhLoJi (Hybrid Freemium)'],
+                        datasets: [{
+                            data: [45, 35, 20],
+                            backgroundColor: ['#4FD1C5', '#F7B84B', '#2C7A7B'],
+                            borderColor: '#fff',
+                            borderWidth: 4,
+                            hoverOffset: 4
+                        }]
+                    },
+                    options: {
+                        ...tooltipTitleCallback,
+                        maintainAspectRatio: false,
+                        plugins: { ...tooltipTitleCallback.plugins, legend: { position: 'bottom' } }
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+</html>
